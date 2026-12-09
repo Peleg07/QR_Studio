@@ -20,6 +20,8 @@ The user-provided specification is the feature source of truth. This file record
 
 ## Remaining work
 
+UI navigation update (local, 2026-12-09): the shared sticky header now appears on every route, including authentication, studio and scanner. Language and theme are explicit buttons. The owner selected [Forge SaaS Starter](https://21st.dev/@panto/templates/forge-saas-starter-landing-page) as a reference for a future landing-page redesign; adapt its hero and product demonstration to real QR output, without importing its dashboard or paid template. Landing-page redesign remains unimplemented.
+
 1. Complete live email confirmation, Google OAuth, password recovery, session expiration and logout checks with real accounts.
 2. Verify authenticated RLS, suspended accounts and administrator access with distinct users. Test concurrent quota reservations against PostgreSQL.
 3. Exercise a signed file upload, invalid-file rejection, expiring file access, deletion and an actual scheduled cleanup execution.
