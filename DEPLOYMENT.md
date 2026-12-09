@@ -38,4 +38,6 @@ The owner confirmed those settings. Google Cloud's authorized redirect URI is `h
 
 ## Remaining verification
 
+The 2026-12-09 UI release adds a session-aware account control to the shared header. Google OAuth initiation was checked locally against the Supabase authorize endpoint and the application callback URL. After deployment, sign in with a real Google account and confirm the header shows the account and sign-out control; this final OAuth round trip cannot be reproduced by the automated local run.
+
 Real user flows have not yet been completed end to end: email confirmation, Google OAuth, password recovery, session refresh and logout. Authenticated RLS, suspension, administrator permissions, concurrent quota reservations, signed uploads, expiration and an actual scheduled cleanup execution also need verification. The upload rate limit is not database-atomic, file validation is not malware scanning, and account deletion needs a Storage cleanup flow. See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) and [supabase/README.md](supabase/README.md).
