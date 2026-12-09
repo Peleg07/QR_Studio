@@ -1,0 +1,13 @@
+node_modules
+.next
+.env.*
+!.env.example
+.dev.vars*
+coverage
+*.tsbuildinfo
+test-results
+playwright-report
+/dist/
+.vinext/
+.wrangler/
+supabase/.temp/

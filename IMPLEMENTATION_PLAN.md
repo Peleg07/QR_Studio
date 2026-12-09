@@ -1,0 +1,28 @@
+# QR Studio implementation plan
+
+The user-provided specification is the feature source of truth. This file records what is implemented and what still needs evidence. The owner asked to pause the QA subagent and minimize repeated test runs.
+
+## Implemented
+
+- Guest QR creation with typed static payloads, real preview decoding, browser exports, scanner, local history and favorites, English/Hebrew routes and RTL layout.
+- Supabase SSR clients and Next.js 16 `proxy.ts` session refresh, email/password and Google OAuth UI, callback exchange and password recovery.
+- PostgreSQL schema with RLS, administrator and suspension checks, atomic storage reservations and private `qr-assets` bucket.
+- Signed upload initialization, validation, publication, expiring file access, deletion and abandoned-upload cleanup.
+- Cloudflare Workers build through vinext, CI checks, and a targeted `fflate` override resolving the five initial moderate dependency findings.
+
+## Production integration on 2026-12-09
+
+- The owner configured the production Supabase project and Cloudflare account and authorized production deployment.
+- Four migrations were applied to the correct Supabase project. A missing table-grant defect exposed by live PostgREST checks was fixed in the third migration. The fourth schedules cleanup daily at 03:00 UTC.
+- The cleanup Edge Function was deployed and accepted the project secret while rejecting the publishable key. The cron job is active and its credentials are stored in Vault.
+- The Cloudflare Worker was deployed to `https://qr-studio.pelegl-dev.workers.dev/`. The source configuration requires the server secret, enables observability and disables preview URLs. The secret was absent from compiled bundles and remained configured after deployment.
+- Live guest and unauthenticated route checks passed. Local vinext build, Wrangler dry run, TypeScript, lint, unit tests and npm audit passed at the recorded checkpoints. See `DEPLOYMENT.md` for the exact results.
+
+## Remaining work
+
+1. Complete live email confirmation, Google OAuth, password recovery, session expiration and logout checks with real accounts.
+2. Verify authenticated RLS, suspended accounts and administrator access with distinct users. Test concurrent quota reservations against PostgreSQL.
+3. Exercise a signed file upload, invalid-file rejection, expiring file access, deletion and an actual scheduled cleanup execution.
+4. Before broad public uploads, add malware scanning and a database-atomic request rate limit. Implement account deletion with Storage cleanup before removing the Auth user.
+
+No further QA agent runs are planned until the owner asks to resume them. Changes should be committed and pushed to `https://github.com/Peleg07/QR_Studio.git` in reviewable units.

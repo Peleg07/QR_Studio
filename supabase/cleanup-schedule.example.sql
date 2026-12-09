@@ -1,0 +1,15 @@
+-- Run manually only after deploying cleanup-files and storing your own project URL
+-- and secret key in Vault. Review the job name before applying to an existing project.
+-- See https://supabase.com/docs/guides/functions/schedule-functions
+
+-- select vault.create_secret('https://YOUR_PROJECT.supabase.co','qr_studio_project_url');
+-- select vault.create_secret('YOUR_SUPABASE_SECRET_KEY','qr_studio_secret_key');
+-- create extension if not exists pg_cron with schema pg_catalog;
+-- create extension if not exists pg_net with schema extensions;
+-- select cron.schedule('qr-studio-cleanup','0 3 * * *',$$
+--   select net.http_post(
+--     url := (select decrypted_secret from vault.decrypted_secrets where name='qr_studio_project_url') || '/functions/v1/cleanup-files',
+--     headers := jsonb_build_object('Content-Type','application/json','apikey',(select decrypted_secret from vault.decrypted_secrets where name='qr_studio_secret_key')),
+--     body := '{}'::jsonb
+--   );
+-- $$);

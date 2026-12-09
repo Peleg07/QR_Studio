@@ -1,0 +1,4 @@
+# The function validates the project secret key on the apikey header itself.
+# The platform's legacy JWT verifier cannot validate sb_secret_* keys.
+[functions.cleanup-files]
+verify_jwt = false
