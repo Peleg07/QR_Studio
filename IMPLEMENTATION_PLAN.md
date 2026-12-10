@@ -10,6 +10,7 @@ The user-provided specification is the feature source of truth. This file record
 - Signed upload initialization, validation, publication, expiring file access, deletion and abandoned-upload cleanup.
 - Cloudflare Workers build through vinext, CI checks, and a targeted `fflate` override resolving the five initial moderate dependency findings.
 - Signed-in account menu, profile route, and account-backed QR saving through the existing `qr_codes` table and RLS. Guest history remains local; Wi-Fi credentials are excluded from account saving.
+- Studio content type selector now uses a searchable, keyboard-accessible combobox; the website URL field follows the same input styling.
 
 ## Production integration on 2026-12-09
 

@@ -90,6 +90,19 @@ a{color:inherit;text-decoration:none}
 .panel input:not([type=color]):not([type=checkbox]),.panel select{width:100%;height:47px;padding:11px 14px;border:1px solid #d9dce7;border-radius:10px;background:#fbfbfd;color:inherit}
 .panel input[type=checkbox]{accent-color:#3153ff;width:16px;height:16px}
 .panel input:focus,.panel select:focus{border-color:#3153ff}
+.content-combobox{position:relative}
+.content-combobox-control,.studio-url-field{display:flex;align-items:center;gap:11px;min-height:49px;padding:0 13px;border:1px solid #d7dce8;border-radius:12px;background:#fff;color:#7e89a0;box-shadow:0 1px 3px #18233b0a;transition:border-color .18s,box-shadow .18s}
+.content-combobox-control:focus-within,.studio-url-field:focus-within{border-color:#657ff5;box-shadow:0 0 0 3px #5171f026}
+.panel .content-combobox-control input:not([type=color]):not([type=checkbox]),.panel .studio-url-field input:not([type=color]):not([type=checkbox]){flex:1;min-width:0;width:100%;height:47px;padding:0;border:0;outline:0;background:transparent;color:#202943;box-shadow:none}
+.content-combobox-control button{display:grid;place-items:center;flex:none;width:25px;height:32px;padding:0;border:0;background:transparent;color:#8590a5}
+.content-combobox-popup{position:absolute;top:calc(100% + 7px);left:0;right:0;z-index:30;max-height:282px;overflow-y:auto;padding:6px;border:1px solid #dfe3ed;border-radius:13px;background:#fff;box-shadow:0 17px 35px #1a254024}
+.content-combobox-popup button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:#26304a;text-align:left;font-size:13px;font-weight:600}
+.content-combobox-popup button:hover,.content-combobox-popup button.is-active{background:#eef1ff;color:#2448f5}
+.content-combobox-empty{padding:12px;color:#7e89a0;font-size:13px}
+.dark .content-combobox-control,.dark .studio-url-field,.dark .content-combobox-popup{background:#252b44;border-color:#48516e;color:#aeb9d4}
+.dark .panel .content-combobox-control input:not([type=color]):not([type=checkbox]),.dark .panel .studio-url-field input:not([type=color]):not([type=checkbox]){background:transparent;border:0;color:#f0f2ff}
+.dark .content-combobox-popup button{color:#e8ecff}
+.dark .content-combobox-popup button:hover,.dark .content-combobox-popup button.is-active{background:#35416a;color:#fff}
 .panel input[type=url],.panel input[type=email],.panel input[type=tel],.panel input[type=datetime-local],.scan-result pre{direction:ltr;text-align:left}
 .preset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 .preset-grid button{min-height:47px;border:1px solid #d9dce7;border-radius:10px;font-size:12px;font-weight:800}
