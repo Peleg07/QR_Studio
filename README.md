@@ -1,15 +1,15 @@
 # QR Studio
 
-QR Studio is a bilingual (English and Hebrew) web application for creating and scanning **static, decodable QR codes**. The guest editor runs in the browser: it prepares payloads, renders and checks the QR image, exports PNG/JPG/SVG/PDF, and stores selected designs locally. Camera frames, scanned images, Wi-Fi credentials and logo processing stay on the device. Account and hosted-file features use Supabase when configured.
+QR Studio is an English-language web application for creating and scanning **static, decodable QR codes**. The guest editor runs in the browser: it prepares payloads, renders and checks the QR image, exports PNG/JPG/SVG/PDF, and stores selected designs locally. Camera frames, scanned images, Wi-Fi credentials and logo processing stay on the device. Account and hosted-file features use Supabase when configured.
 
 ## Architecture
 
 | Layer | Responsibility | Main code |
 | --- | --- | --- |
-| Interface | Responsive editor, scanner, themes, English/Hebrew and RTL | `src/app/`, `src/components/`, `src/messages/` |
+| Interface | Responsive editor and scanner with light/dark themes | `src/app/`, `src/components/`, `src/messages/` |
 | QR engine | Typed payloads, presets, rendering, decoding and export | `src/lib/qr/`, `src/app/studio/studio.tsx` |
 | Local data | Guest history and favorites in IndexedDB | `src/lib/storage/local.ts` |
-| Authentication | Supabase browser/SSR clients, OAuth and email callback, session refresh | `src/lib/supabase/`, `src/app/api/auth/`, `src/proxy.ts` |
+| Authentication | Google OAuth via Supabase browser/SSR clients and session refresh | `src/lib/supabase/`, `src/app/api/auth/`, `src/proxy.ts` |
 | Hosted files | Signed upload reservations, file validation, quota accounting, expiring links | `src/app/api/uploads/`, `src/app/files/`, `supabase/migrations/` |
 | Cleanup | Expired files and abandoned uploads | `supabase/functions/cleanup-files/`, `supabase/migrations/202612090002_cleanup_schedule.sql` |
 | Hosting | Next.js 16 application built for Cloudflare Workers with vinext | `vite.config.ts`, `wrangler.jsonc` |
@@ -57,7 +57,7 @@ sequenceDiagram
     Worker->>Supabase: Refresh or verify session as needed
 ```
 
-Email verification and password recovery use the same application callback for their code exchange; the password recovery redirect then opens the new-password form.
+The application sign-in screen offers Google only. The OAuth callback exchanges the one-time code for a Supabase session.
 
 ### Hosted file lifecycle
 
@@ -98,7 +98,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000/en/studio` or `http://localhost:3000/he/studio`; the scanner is at the corresponding `/scanner` route. Guest features work without cloud credentials. For account and hosted-file development, copy `.env.example` to `.env.local` and set the Supabase project URL, publishable key and server-only secret key. `.env.local` is ignored by Git. Never put the secret key in a `NEXT_PUBLIC_` variable.
+Open `http://localhost:3000/en/studio`; the scanner is at `/en/scanner`. Old `/he` links redirect to their English equivalents. The interface is English-only, while QR payloads still support Unicode content. Guest features work without cloud credentials. For account and hosted-file development, copy `.env.example` to `.env.local` and set the Supabase project URL, publishable key and server-only secret key. `.env.local` is ignored by Git. Never put the secret key in a `NEXT_PUBLIC_` variable.
 
 ## Verification and deployment
 
@@ -114,4 +114,4 @@ Browser checks are in `tests/e2e/` and run with `npm run e2e`. Cloudflare Worker
 
 ## Current limits
 
-The production integration is being verified. Authenticated RLS, concurrent quota behavior, full browser OAuth/recovery flows and hosted uploads still need end-to-end checks with real users. File signatures and structural validation do not replace malware scanning. The application rate limit is not database-atomic, and account deletion needs a Storage cleanup flow before it is enabled.
+The production integration is being verified. Authenticated RLS, concurrent quota behavior, full browser Google OAuth and hosted uploads still need end-to-end checks with real users. File signatures and structural validation do not replace malware scanning. The application rate limit is not database-atomic, and account deletion needs a Storage cleanup flow before it is enabled.

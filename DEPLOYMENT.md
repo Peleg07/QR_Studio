@@ -22,12 +22,11 @@ Supabase Authentication → URL Configuration uses Site URL `https://qr-studio.p
 
 ```text
 https://qr-studio.pelegl-dev.workers.dev/api/auth/callback?next=/en/studio
-https://qr-studio.pelegl-dev.workers.dev/api/auth/callback?next=/he/studio
-https://qr-studio.pelegl-dev.workers.dev/api/auth/callback?next=/en/auth%3Fmode%3Dreset
-https://qr-studio.pelegl-dev.workers.dev/api/auth/callback?next=/he/auth%3Fmode%3Dreset
 ```
 
 The owner confirmed those settings. Google Cloud's authorized redirect URI is `https://yfjsyawcgklvywjubhql.supabase.co/auth/v1/callback`. [Supabase redirect guidance](https://supabase.com/docs/guides/auth/redirect-urls/).
+
+From the 2026-12-10 UI revision, the application offers Google sign-in and an English interface only. `/he/*` routes redirect to `/en/*`. Older Hebrew and password recovery redirect entries may remain allowlisted in Supabase but are no longer used by the application.
 
 ## Applied production setup (2026-12-09)
 
@@ -40,4 +39,4 @@ The owner confirmed those settings. Google Cloud's authorized redirect URI is `h
 
 The 2026-12-09 UI release adds a session-aware account control to the shared header. Google OAuth initiation was checked locally against the Supabase authorize endpoint and the application callback URL. After deployment, sign in with a real Google account and confirm the header shows the account and sign-out control; this final OAuth round trip cannot be reproduced by the automated local run.
 
-Real user flows have not yet been completed end to end: email confirmation, Google OAuth, password recovery, session refresh and logout. Authenticated RLS, suspension, administrator permissions, concurrent quota reservations, signed uploads, expiration and an actual scheduled cleanup execution also need verification. The upload rate limit is not database-atomic, file validation is not malware scanning, and account deletion needs a Storage cleanup flow. See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) and [supabase/README.md](supabase/README.md).
+Real user flows have not yet been completed end to end: Google OAuth, session refresh and logout. Authenticated RLS, suspension, administrator permissions, concurrent quota reservations, signed uploads, expiration and an actual scheduled cleanup execution also need verification. The upload rate limit is not database-atomic, file validation is not malware scanning, and account deletion needs a Storage cleanup flow. See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) and [supabase/README.md](supabase/README.md).

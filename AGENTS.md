@@ -4,7 +4,7 @@
 - Implement real static QR payloads and genuinely decodable generated codes. Never substitute decorative mock QR patterns.
 - Keep guest QR content, Wi-Fi credentials, logo processing, and scanner images local to the browser.
 - Use strict TypeScript and separate payload generation, rendering, validation, export, and persistence.
-- Preserve English and Hebrew support, including RTL layouts and Unicode in payloads and exports.
+- Keep the interface in English. Preserve Unicode in QR payloads and exports, including Hebrew content entered by users.
 - Keep cloud features unavailable with a clear state when Supabase is unconfigured; never simulate success.
 - Add meaningful tests for payload correctness, authorization, quotas, expiry, and QR decoding.
 - Run lint, typecheck, relevant tests, and production build after significant phases.

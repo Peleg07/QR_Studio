@@ -4,8 +4,8 @@ import { userClient } from '@/lib/supabase/server';
 export async function GET(request: NextRequest) {
   const code = request.nextUrl.searchParams.get('code');
   const requested = request.nextUrl.searchParams.get('next') ?? '/en/studio';
-  const next = /^\/(en|he)(\/|$)/.test(requested) && !requested.includes('\\') ? requested : '/en/studio';
-  const locale = next === '/he' || next.startsWith('/he/') ? 'he' : 'en';
+  const next = /^\/en(\/|$)/.test(requested) && !requested.includes('\\') ? requested : '/en/studio';
+  const locale = 'en';
   const client = await userClient();
   if (!client) return NextResponse.redirect(new URL(`/${locale}/auth?cloud=unavailable`,request.url));
   if (!code) return NextResponse.redirect(new URL(`/${locale}/auth?error=missing_code`,request.url));

@@ -3,6 +3,11 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { supabasePublicConfig } from '@/lib/supabase/config';
 
 export async function proxy(request: NextRequest) {
+  if (request.nextUrl.pathname === '/he' || request.nextUrl.pathname.startsWith('/he/')) {
+    const target = request.nextUrl.clone();
+    target.pathname = `/en${request.nextUrl.pathname.slice(3)}`;
+    return NextResponse.redirect(target);
+  }
   const config = supabasePublicConfig();
   if (!config) return NextResponse.next({ request });
 

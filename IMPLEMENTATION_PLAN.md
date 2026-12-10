@@ -4,8 +4,8 @@ The user-provided specification is the feature source of truth. This file record
 
 ## Implemented
 
-- Guest QR creation with typed static payloads, real preview decoding, browser exports, scanner, local history and favorites, English/Hebrew routes and RTL layout.
-- Supabase SSR clients and Next.js 16 `proxy.ts` session refresh, email/password and Google OAuth UI, callback exchange and password recovery.
+- Guest QR creation with typed static payloads, real preview decoding, browser exports, scanner, local history and favorites, an English interface and Unicode payload support; old Hebrew routes redirect to English.
+- Supabase SSR clients and Next.js 16 `proxy.ts` session refresh, Google-only sign-in UI and OAuth callback exchange.
 - PostgreSQL schema with RLS, administrator and suspension checks, atomic storage reservations and private `qr-assets` bucket.
 - Signed upload initialization, validation, publication, expiring file access, deletion and abandoned-upload cleanup.
 - Cloudflare Workers build through vinext, CI checks, and a targeted `fflate` override resolving the five initial moderate dependency findings.
@@ -20,9 +20,11 @@ The user-provided specification is the feature source of truth. This file record
 
 ## Remaining work
 
+UI revision (2026-12-10): the owner selected an English-only interface and Google-only sign-in. The header now has a two-state circular sun/moon control, outlined navigation actions and no language control. The sign-in screen uses a centered minimal Google card. Unicode QR content, including Hebrew text entered by users, remains supported.
+
 UI refresh (2026-12-09): the shared sticky header appears on every route, including authentication, studio and scanner. Language and theme are explicit buttons. The header now reads the Supabase browser session and displays the signed-in account with a sign-out action. The landing page, studio, scanner and account screens use a unified visual system inspired by [Forge SaaS Starter](https://21st.dev/@panto/templates/forge-saas-starter-landing-page). The landing hero generates a genuine QR code in the browser instead of using a decorative pattern. Desktop, mobile Hebrew, theme switching, navigation and OAuth initiation were checked locally. A real Google login and post-login state still require owner-driven browser verification.
 
-1. Complete live email confirmation, Google OAuth, password recovery, session expiration and logout checks with real accounts.
+1. Complete live Google OAuth, session expiration and logout checks with real accounts.
 2. Verify authenticated RLS, suspended accounts and administrator access with distinct users. Test concurrent quota reservations against PostgreSQL.
 3. Exercise a signed file upload, invalid-file rejection, expiring file access, deletion and an actual scheduled cleanup execution.
 4. Before broad public uploads, add malware scanning and a database-atomic request rate limit. Implement account deletion with Storage cleanup before removing the Auth user.

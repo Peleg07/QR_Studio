@@ -15,15 +15,20 @@ beforeEach(() => {
 });
 
 describe('OAuth callback', () => {
-  it('exchanges the code and returns to a same-site recovery URL', async () => {
-    const response = await GET(request('code=valid&next=%2Fhe%2Fauth%3Fmode%3Dreset'));
+  it('exchanges the code and returns to the English studio', async () => {
+    const response = await GET(request('code=valid&next=%2Fen%2Fstudio'));
     expect(exchange).toHaveBeenCalledWith('valid');
     expect(response.status).toBe(307);
-    expect(response.headers.get('location')).toBe('https://studio.test/he/auth?mode=reset');
+    expect(response.headers.get('location')).toBe('https://studio.test/en/studio');
   });
 
   it('rejects external return URLs', async () => {
     const response = await GET(request('code=valid&next=https%3A%2F%2Fevil.test'));
+    expect(response.headers.get('location')).toBe('https://studio.test/en/studio');
+  });
+
+  it('rejects old Hebrew return URLs', async () => {
+    const response = await GET(request('code=valid&next=%2Fhe%2Fstudio'));
     expect(response.headers.get('location')).toBe('https://studio.test/en/studio');
   });
 
@@ -35,14 +40,14 @@ describe('OAuth callback', () => {
   });
 
   it('does not attempt an exchange when the code is absent', async () => {
-    const response = await GET(request('next=%2Fhe%2Fstudio'));
+    const response = await GET(request('next=%2Fen%2Fstudio'));
     expect(exchange).not.toHaveBeenCalled();
-    expect(response.headers.get('location')).toBe('https://studio.test/he/auth?error=missing_code');
+    expect(response.headers.get('location')).toBe('https://studio.test/en/auth?error=missing_code');
   });
 
   it('shows a callback error when session exchange fails', async () => {
     exchange.mockResolvedValueOnce({ error: new Error('invalid code') });
-    const response = await GET(request('code=invalid&next=%2Fhe%2Fstudio'));
-    expect(response.headers.get('location')).toBe('https://studio.test/he/auth?error=callback');
+    const response = await GET(request('code=invalid&next=%2Fen%2Fstudio'));
+    expect(response.headers.get('location')).toBe('https://studio.test/en/auth?error=callback');
   });
 });

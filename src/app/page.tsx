@@ -2,12 +2,11 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 
 export default function Home() {
   const t = useTranslations('home');
   const common = useTranslations('common');
-  const locale = useLocale();
   const [sampleQR, setSampleQR] = useState('');
 
   useEffect(() => {
@@ -29,27 +28,27 @@ export default function Home() {
         <h1>{t('title')}<br /><em>{t('accent')}</em></h1>
         <p>{t('intro')}</p>
         <div className="hero-actions">
-          <Link className="button button-dark" href={`/${locale}/studio`}>{t('cta')} <span aria-hidden="true">↗</span></Link>
-          <Link className="hero-secondary" href={`/${locale}/scanner`}>{common('scanner')} <span aria-hidden="true">→</span></Link>
+          <Link className="button button-dark" href="/en/studio">{t('cta')} <span aria-hidden="true">↗</span></Link>
+          <Link className="hero-secondary" href="/en/scanner">{common('scanner')} <span aria-hidden="true">→</span></Link>
         </div>
-        <div className="hero-footnote">{locale === 'he' ? 'ללא הרשמה · נוצר בדפדפן · מוכן להורדה' : 'No sign-up · Made in your browser · Ready to download'}</div>
+        <div className="hero-footnote">No sign-up · Made in your browser · Ready to download</div>
       </div>
-      <div className="product-frame" aria-label={locale === 'he' ? 'תצוגה של קוד QR אמיתי' : 'Preview of a real QR code'}>
+      <div className="product-frame" aria-label="Preview of a real QR code">
         <div className="frame-top"><span className="frame-dots" aria-hidden="true"><i /><i /><i /></span><span>QR Studio / {common('create')}</span><span className="frame-live"><span className="badge-dot" /> Live</span></div>
         <div className="frame-body"><div className="frame-settings">
-          <span className="frame-kicker">{locale === 'he' ? 'יצירה פשוטה' : 'CREATE SOMETHING SHAREABLE'}</span>
-          <h2>{locale === 'he' ? 'הרעיון שלכם. בקוד אחד.' : 'Your idea. One scan away.'}</h2>
+          <span className="frame-kicker">CREATE SOMETHING SHAREABLE</span>
+          <h2>Your idea. One scan away.</h2>
           <p>{t('makeText')}</p>
-          <div className="frame-field"><small>{locale === 'he' ? 'כתובת יעד' : 'DESTINATION URL'}</small><span>qr-studio.pelegl-dev.workers.dev</span></div>
+          <div className="frame-field"><small>DESTINATION URL</small><span>qr-studio.pelegl-dev.workers.dev</span></div>
           <div className="frame-swatches" aria-hidden="true"><i /><i /><i /><i /></div>
-          <Link href={`/${locale}/studio`} className="frame-cta">{t('cta')} <span aria-hidden="true">↗</span></Link>
-        </div><div className="frame-preview"><div className="frame-qr-card">{sampleQR && <img src={sampleQR} width="240" height="240" alt={locale === 'he' ? 'קוד QR אמיתי לאתר QR Studio' : 'Real QR code linking to QR Studio'} />}<strong>QR Studio</strong><span>{locale === 'he' ? 'סרקו וגלו' : 'Scan to explore'}</span></div><span className="frame-ready"><span className="badge-dot" /> {locale === 'he' ? 'מוכן לסריקה' : 'Ready to scan'}</span></div></div></div>
+          <Link href="/en/studio" className="frame-cta">{t('cta')} <span aria-hidden="true">↗</span></Link>
+        </div><div className="frame-preview"><div className="frame-qr-card">{sampleQR && <img src={sampleQR} width="240" height="240" alt="Real QR code linking to QR Studio" />}<strong>QR Studio</strong><span>Scan to explore</span></div><span className="frame-ready"><span className="badge-dot" /> Ready to scan</span></div></div></div>
     </section>
-    <section className="home-features shell" id="features"><div className="section-heading"><span className="eyebrow">{common('features')}</span><h2>{locale === 'he' ? 'כל מה שצריך כדי להתחבר.' : 'Everything you need to connect.'}</h2><p>{locale === 'he' ? 'יצירה, התאמה ושיתוף — במרחב עבודה אחד ברור.' : 'Create, customize, and share in one focused workspace.'}</p></div><div className="features">
+    <section className="home-features shell" id="features"><div className="section-heading"><span className="eyebrow">{common('features')}</span><h2>Everything you need to connect.</h2><p>Create, customize, and share in one focused workspace.</p></div><div className="features">
       <article><span className="feature-icon">✦</span><span className="feature-number">01 / CREATE</span><h3>{t('makeTitle')}</h3><p>{t('makeText')}</p></article>
       <article><span className="feature-icon">↗</span><span className="feature-number">02 / SHARE</span><h3>{t('shareTitle')}</h3><p>{t('shareText')}</p></article>
       <article><span className="feature-icon">◇</span><span className="feature-number">03 / PRIVATE</span><h3>{t('privacyTitle')}</h3><p>{t('privacyText')}</p></article>
     </div></section>
-    <section className="home-cta shell"><div><span className="eyebrow">QR STUDIO</span><h2>{locale === 'he' ? 'מוכנים ליצור משהו חדש?' : 'Ready to make your next connection?'}</h2><p>{locale === 'he' ? 'התחילו עם קוד QR אמיתי בתוך שניות.' : 'Create a real, scannable QR code in seconds.'}</p></div><Link className="button button-dark" href={`/${locale}/studio`}>{t('cta')} ↗</Link></section>
+    <section className="home-cta shell"><div><span className="eyebrow">QR STUDIO</span><h2>Ready to make your next connection?</h2><p>Create a real, scannable QR code in seconds.</p></div><Link className="button button-dark" href="/en/studio">{t('cta')} ↗</Link></section>
   </main>;
 }

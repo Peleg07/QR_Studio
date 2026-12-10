@@ -5,7 +5,7 @@ test('unconfigured auth and upload routes fail clearly without credentials', asy
   expect(signOut.status()).toBe(503);
   expect(await signOut.json()).toEqual({ error: 'Cloud authentication is not configured' });
 
-  const upload = await request.post('/api/uploads/init', { headers: { Origin: 'http://127.0.0.1:3107' }, data: { filename: 'photo.png', mimeType: 'image/png', sizeBytes: 1024 } });
+  const upload = await request.post('/api/uploads/init', { headers: { 'sec-fetch-site': 'same-origin' }, data: { filename: 'photo.png', mimeType: 'image/png', sizeBytes: 1024 } });
   expect(upload.status()).toBe(503);
   expect((await upload.json()).error).toMatch(/not configured/i);
 });
@@ -18,11 +18,11 @@ test('OAuth callback rejects an external return URL when cloud config is absent'
   expect(new URL(location).searchParams.get('cloud')).toBe('unavailable');
 });
 
-test('OAuth recovery callback keeps the selected Hebrew locale', async ({ request }) => {
+test('OAuth callback rejects a retired Hebrew return path', async ({ request }) => {
   const response = await request.get('/api/auth/callback?code=fake&next=%2Fhe%2Fauth%3Fmode%3Dreset', { maxRedirects: 0 });
   expect(response.status()).toBe(307);
   const location = new URL(response.headers().location);
-  expect(location.pathname).toBe('/he/auth');
+  expect(location.pathname).toBe('/en/auth');
   expect(location.searchParams.get('cloud')).toBe('unavailable');
 });
 

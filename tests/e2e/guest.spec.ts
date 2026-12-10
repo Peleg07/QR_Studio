@@ -21,32 +21,34 @@ test('scanner decodes an uploaded image without navigating', async ({ page }) =>
   await expect(page).toHaveURL(/\/scanner$/);
 });
 
-test('dense Hebrew maps payload validates in the editor', async ({ page }) => {
+test('Unicode website payload validates in the English editor', async ({ page }) => {
   await page.goto('/en/studio', { waitUntil: 'domcontentloaded' });
-  await page.locator('#type').selectOption('location');
-  await page.locator('#content').fill('תל אביב');
-  await expect(page.getByRole('button', { name: 'PNG', exact: true })).toBeEnabled({ timeout: 20_000 });
-});
-
-test('Hebrew interface sets RTL and keeps URL input usable', async ({ page }) => {
-  await page.goto('/he/studio', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('html')).toHaveAttribute('lang', 'he');
-  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await page.locator('#content').fill('https://example.com/שלום');
   await expect(page.getByRole('button', { name: 'PNG', exact: true })).toBeEnabled({ timeout: 20_000 });
 });
 
+test('old Hebrew routes redirect to the English interface', async ({ page }) => {
+  await page.goto('/he/studio', { waitUntil: 'domcontentloaded' });
+  await expect(page).toHaveURL(/\/en\/studio$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+});
+
 test('theme preference persists after reload', async ({ page }) => {
   await page.goto('/en/studio', { waitUntil: 'domcontentloaded' });
-  await page.getByLabel('Theme').selectOption('dark');
+  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
   await expect(page.locator('html')).toHaveClass(/dark/);
   await page.reload();
   await expect(page.locator('html')).toHaveClass(/dark/);
+  await page.getByRole('button', { name: 'Switch to light mode' }).click();
+  await expect(page.locator('html')).not.toHaveClass(/dark/);
 });
 
 test('guest design can be saved and favorited locally', async ({ page }) => {
   await page.goto('/en/studio', { waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('status').filter({ hasText: 'Ready to scan' })).toBeVisible();
   await page.locator('#content').fill('https://example.com/saved');
+  await expect(page.locator('#content')).toHaveValue('https://example.com/saved');
+  await expect(page.getByRole('button', { name: 'Save current QR' })).toBeEnabled({ timeout: 20_000 });
   await page.getByRole('button', { name: 'Save current QR' }).click();
   await expect(page.getByText('website: https://example.com/saved')).toBeVisible();
   await page.getByRole('button', { name: 'Add favorite' }).click();
