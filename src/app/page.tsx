@@ -20,6 +20,20 @@ export default function Home() {
     return () => { active = false; };
   }, []);
 
+  useEffect(() => {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const targets = document.querySelectorAll<HTMLElement>('[data-reveal]');
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) {
+        entry.target.classList.remove('reveal-pending');
+        entry.target.classList.add('reveal-visible');
+        observer.unobserve(entry.target);
+      }
+    }, {threshold:0.08,rootMargin:'0px 0px -35px 0px'});
+    targets.forEach(target => {target.classList.add('reveal-pending');observer.observe(target);});
+    return () => {observer.disconnect();targets.forEach(target => target.classList.remove('reveal-pending'));};
+  }, []);
+
   return <main>
     <section className="home-hero shell">
       <div className="hero-glow" aria-hidden="true" />
@@ -33,7 +47,7 @@ export default function Home() {
         </div>
         <div className="hero-footnote">No sign-up · Made in your browser · Ready to download</div>
       </div>
-      <div className="product-frame" aria-label="Preview of a real QR code">
+      <div className="product-frame" data-reveal aria-label="Preview of a real QR code">
         <div className="frame-top"><span className="frame-dots" aria-hidden="true"><i /><i /><i /></span><span>QR Studio / {common('create')}</span><span className="frame-live"><span className="badge-dot" /> Live</span></div>
         <div className="frame-body"><div className="frame-settings">
           <span className="frame-kicker">CREATE SOMETHING SHAREABLE</span>
@@ -44,11 +58,11 @@ export default function Home() {
           <Link href="/en/studio" className="frame-cta">{t('cta')} <span aria-hidden="true">↗</span></Link>
         </div><div className="frame-preview"><div className="frame-qr-card">{sampleQR && <img src={sampleQR} width="240" height="240" alt="Real QR code linking to QR Studio" />}<strong>QR Studio</strong><span>Scan to explore</span></div><span className="frame-ready"><span className="badge-dot" /> Ready to scan</span></div></div></div>
     </section>
-    <section className="home-features shell" id="features"><div className="section-heading"><span className="eyebrow">{common('features')}</span><h2>Everything you need to connect.</h2><p>Create, customize, and share in one focused workspace.</p></div><div className="features">
-      <article><span className="feature-icon">✦</span><span className="feature-number">01 / CREATE</span><h3>{t('makeTitle')}</h3><p>{t('makeText')}</p></article>
-      <article><span className="feature-icon">↗</span><span className="feature-number">02 / SHARE</span><h3>{t('shareTitle')}</h3><p>{t('shareText')}</p></article>
-      <article><span className="feature-icon">◇</span><span className="feature-number">03 / PRIVATE</span><h3>{t('privacyTitle')}</h3><p>{t('privacyText')}</p></article>
+    <section className="home-features shell" id="features"><div className="section-heading" data-reveal><span className="eyebrow">{common('features')}</span><h2>Everything you need to connect.</h2><p>Create, customize, and share in one focused workspace.</p></div><div className="features">
+      <article data-reveal><span className="feature-icon">✦</span><span className="feature-number">01 / CREATE</span><h3>{t('makeTitle')}</h3><p>{t('makeText')}</p></article>
+      <article data-reveal><span className="feature-icon">↗</span><span className="feature-number">02 / SHARE</span><h3>{t('shareTitle')}</h3><p>{t('shareText')}</p></article>
+      <article data-reveal><span className="feature-icon">◇</span><span className="feature-number">03 / PRIVATE</span><h3>{t('privacyTitle')}</h3><p>{t('privacyText')}</p></article>
     </div></section>
-    <section className="home-cta shell"><div><span className="eyebrow">QR STUDIO</span><h2>Ready to make your next connection?</h2><p>Create a real, scannable QR code in seconds.</p></div><Link className="button button-dark" href="/en/studio">{t('cta')} ↗</Link></section>
+    <section className="home-cta shell" data-reveal><div><span className="eyebrow">QR STUDIO</span><h2>Ready to make your next connection?</h2><p>Create a real, scannable QR code in seconds.</p></div><Link className="button button-dark" href="/en/studio">{t('cta')} ↗</Link></section>
   </main>;
 }

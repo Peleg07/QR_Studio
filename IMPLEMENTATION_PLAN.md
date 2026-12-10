@@ -10,7 +10,8 @@ The user-provided specification is the feature source of truth. This file record
 - Signed upload initialization, validation, publication, expiring file access, deletion and abandoned-upload cleanup.
 - Cloudflare Workers build through vinext, CI checks, and a targeted `fflate` override resolving the five initial moderate dependency findings.
 - Signed-in account menu, profile route, and account-backed QR saving through the existing `qr_codes` table and RLS. Guest history remains local; Wi-Fi credentials are excluded from account saving.
-- Studio content type selector now uses a searchable, keyboard-accessible combobox; the website URL field follows the same input styling.
+- Studio content type selector uses a styled, keyboard-accessible selection list; the website URL field follows the same input styling.
+- Studio content type selection is restricted to listed types, Live Preview scales down with the viewport, app content uses a consistent system sans font, and home sections reveal on scroll with reduced-motion support.
 
 ## Production integration on 2026-12-09
 
