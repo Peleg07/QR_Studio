@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
@@ -45,7 +46,7 @@ export function SiteHeader() {
   }
 
   return <header className="site-header"><div className="shell nav">
-    <Link className="brand" href="/en"><span className="brand-mark" aria-hidden="true">▣</span>QR Studio</Link>
+    <Link className="brand" href="/en" aria-label="QR Studio home"><Image className="brand-logo" src="/qr-studio-logo.png" alt="QR Studio" width={1448} height={1086} unoptimized priority /></Link>
     <nav aria-label="Main navigation">
       <Link className="nav-link" href="/en/studio" aria-current={pathname.endsWith('/studio') ? 'page' : undefined}>{en.common.create}</Link>
       <Link className="nav-link" href="/en/scanner" aria-current={pathname.endsWith('/scanner') ? 'page' : undefined}>{en.common.scanner}</Link>
