@@ -9,6 +9,7 @@ The user-provided specification is the feature source of truth. This file record
 - PostgreSQL schema with RLS, administrator and suspension checks, atomic storage reservations and private `qr-assets` bucket.
 - Signed upload initialization, validation, publication, expiring file access, deletion and abandoned-upload cleanup.
 - Cloudflare Workers build through vinext, CI checks, and a targeted `fflate` override resolving the five initial moderate dependency findings.
+- Signed-in account menu, profile route, and account-backed QR saving through the existing `qr_codes` table and RLS. Guest history remains local; Wi-Fi credentials are excluded from account saving.
 
 ## Production integration on 2026-12-09
 
@@ -28,5 +29,6 @@ UI refresh (2026-12-09): the shared sticky header appears on every route, includ
 2. Verify authenticated RLS, suspended accounts and administrator access with distinct users. Test concurrent quota reservations against PostgreSQL.
 3. Exercise a signed file upload, invalid-file rejection, expiring file access, deletion and an actual scheduled cleanup execution.
 4. Before broad public uploads, add malware scanning and a database-atomic request rate limit. Implement account deletion with Storage cleanup before removing the Auth user.
+5. Verify the new account menu and cross-device saved QR list with a real Google account. Uploaded image and document assets expire after 30 days; saved QR design rows currently have no expiry.
 
 No further QA agent runs are planned until the owner asks to resume them. Changes should be committed and pushed to `https://github.com/Peleg07/QR_Studio.git` in reviewable units.

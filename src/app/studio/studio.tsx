@@ -68,7 +68,17 @@ function LocalLibrary({current,canSave,onLoad}:{current:Omit<SavedQR,'id'|'favor
     await localDB.designs.add({...current,favorite:false,createdAt:Date.now()});
     setMessage(t('saveDone'));await refresh();
   }
+  async function saveToAccount() {
+    if (!canSave) return;
+    if (current.type === 'wifi') { setMessage('Wi-Fi credentials cannot be saved to your account.'); return; }
+    setMessage('Saving to your account…');
+    try {
+      const response = await fetch('/api/qr-codes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(current)});
+      const result = await response.json() as {error?:string};
+      setMessage(response.ok ? 'Saved to your account. View it in Profile.' : (result.error ?? 'Unable to save QR.'));
+    } catch { setMessage('Unable to reach cloud storage. Try again.'); }
+  }
   async function toggle(item:SavedQR) { if (!item.id) return; const {localDB} = await import('@/lib/storage/local'); await localDB.designs.update(item.id,{favorite:!item.favorite});await refresh(); }
   async function remove(item:SavedQR) { if (!item.id) return; const {localDB} = await import('@/lib/storage/local');await localDB.designs.delete(item.id);await refresh(); }
-  return <section className="panel library"><h2>{t('saved')}</h2><p>{t('savedIntro')}</p><button className="button" disabled={!canSave} onClick={() => void save()}>{t('save')}</button><p role="status">{message}</p>{items.length === 0 ? <p>{t('empty')}</p> : <ul>{items.map(item => <li key={item.id}><span>{item.type}: {item.value}</span><div><button onClick={() => onLoad(item)}>{t('open')}</button><button onClick={() => void toggle(item)} aria-label={item.favorite ? t('removeFavorite') : t('addFavorite')}>{item.favorite ? '★' : '☆'}</button><button onClick={() => void remove(item)}>{t('delete')}</button></div></li>)}</ul>}</section>;
+  return <section className="panel library"><h2>{t('saved')}</h2><p>{t('savedIntro')}</p><div className="library-actions"><button className="button" disabled={!canSave} onClick={() => void save()}>{t('save')}</button><button className="button button-dark" disabled={!canSave} onClick={() => void saveToAccount()}>Save to account</button></div><p role="status">{message}</p>{items.length === 0 ? <p>{t('empty')}</p> : <ul>{items.map(item => <li key={item.id}><span>{item.type}: {item.value}</span><div><button onClick={() => onLoad(item)}>{t('open')}</button><button onClick={() => void toggle(item)} aria-label={item.favorite ? t('removeFavorite') : t('addFavorite')}>{item.favorite ? '★' : '☆'}</button><button onClick={() => void remove(item)}>{t('delete')}</button></div></li>)}</ul>}</section>;
 }

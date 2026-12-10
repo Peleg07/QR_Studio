@@ -89,6 +89,8 @@ sequenceDiagram
 
 Guest QR content does not pass through the server. Hosted uploads are a separate opt-in flow: the server authenticates the user and reserves quota in PostgreSQL, issues a signed URL for the private `qr-assets` bucket, validates uploaded bytes before publication, and serves a short-lived signed download URL. Supabase Row Level Security restricts user data; privileged operations use a server-only secret key. The scheduled cleanup function removes expired files and releases quota.
 
+Signed-in users can explicitly save non-Wi-Fi QR designs to their account and view or delete them from Profile. These designs are stored in `qr_codes` under Row Level Security; local guest designs remain on the device. Hosted image and document files expire after 30 days, while saved design records have no automatic expiry.
+
 ## Local development
 
 Requires Node.js 22 and npm.
