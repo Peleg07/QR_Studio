@@ -46,7 +46,10 @@ export function SiteHeader() {
   }
 
   return <header className="site-header"><div className="shell nav">
-    <Link className="brand" href="/en" aria-label="QR Studio home"><Image className="brand-logo" src="/qr-studio-logo.png" alt="QR Studio" width={1448} height={1086} unoptimized priority /></Link>
+    <Link className="brand" href="/en" aria-label="QR Studio home">
+      <Image className="brand-logo brand-logo-light" src="/qr-studio-logo.svg" alt="QR Studio" width={1280} height={370} unoptimized priority />
+      <Image className="brand-logo brand-logo-dark" src="/qr-studio-logo-dark.svg" alt="" width={1280} height={370} unoptimized priority aria-hidden="true" />
+    </Link>
     <nav aria-label="Main navigation">
       <Link className="nav-link" href="/en/studio" aria-current={pathname.endsWith('/studio') ? 'page' : undefined}>{en.common.create}</Link>
       <Link className="nav-link" href="/en/scanner" aria-current={pathname.endsWith('/scanner') ? 'page' : undefined}>{en.common.scanner}</Link>
